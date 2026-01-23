@@ -1,10 +1,10 @@
-import { ExtractJwt, Strategy } from 'passport-jwt';
+import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ExtractJwt, Strategy } from 'passport-jwt';
 import { ACCESS_TOKEN_SECRET } from 'src/common/constant/app.constant';
-import { PrismaService } from 'src/modules-system/prisma/prisma.service';
 import { AuthService } from '../auth.service';
-import { AccessTokenPayload, AuthUser } from '../types';
+import { AccessTokenPayload } from '../types';
+import { User } from 'src/modules-api/user/types';
 // import { jwtConstants } from './constants';
 
 @Injectable()
@@ -17,7 +17,7 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
     });
   }
 
-  async validate(payload: AccessTokenPayload): Promise<AuthUser> {
+  async validate(payload: AccessTokenPayload): Promise<User> {
     return this.authService.validateUserFromJwt(payload);
   }
 }

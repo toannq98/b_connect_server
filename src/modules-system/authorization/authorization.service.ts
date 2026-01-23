@@ -1,13 +1,13 @@
 import { ForbiddenException, Injectable } from '@nestjs/common';
-import { AuthUser } from 'src/modules-api/auth/types';
 import { PrismaService } from '../prisma/prisma.service';
+import { User } from 'src/modules-api/user/types';
 
 @Injectable()
 export class AuthorizationService {
   constructor(private readonly prismaService: PrismaService) {}
 
   async checkPermission(options: {
-    user: AuthUser;
+    user: User;
     method: string;
     endpoint: string;
   }) {

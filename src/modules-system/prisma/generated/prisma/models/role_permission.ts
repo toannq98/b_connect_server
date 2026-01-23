@@ -30,14 +30,12 @@ export type Role_permissionAvgAggregateOutputType = {
   id: number | null
   role_id: number | null
   permission_id: number | null
-  deleted_by: number | null
 }
 
 export type Role_permissionSumAggregateOutputType = {
   id: number | null
   role_id: number | null
   permission_id: number | null
-  deleted_by: number | null
 }
 
 export type Role_permissionMinAggregateOutputType = {
@@ -45,9 +43,6 @@ export type Role_permissionMinAggregateOutputType = {
   role_id: number | null
   permission_id: number | null
   is_active: boolean | null
-  deleted_by: number | null
-  is_deleted: boolean | null
-  deleted_at: Date | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -57,9 +52,6 @@ export type Role_permissionMaxAggregateOutputType = {
   role_id: number | null
   permission_id: number | null
   is_active: boolean | null
-  deleted_by: number | null
-  is_deleted: boolean | null
-  deleted_at: Date | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -69,9 +61,6 @@ export type Role_permissionCountAggregateOutputType = {
   role_id: number
   permission_id: number
   is_active: number
-  deleted_by: number
-  is_deleted: number
-  deleted_at: number
   created_at: number
   updated_at: number
   _all: number
@@ -82,14 +71,12 @@ export type Role_permissionAvgAggregateInputType = {
   id?: true
   role_id?: true
   permission_id?: true
-  deleted_by?: true
 }
 
 export type Role_permissionSumAggregateInputType = {
   id?: true
   role_id?: true
   permission_id?: true
-  deleted_by?: true
 }
 
 export type Role_permissionMinAggregateInputType = {
@@ -97,9 +84,6 @@ export type Role_permissionMinAggregateInputType = {
   role_id?: true
   permission_id?: true
   is_active?: true
-  deleted_by?: true
-  is_deleted?: true
-  deleted_at?: true
   created_at?: true
   updated_at?: true
 }
@@ -109,9 +93,6 @@ export type Role_permissionMaxAggregateInputType = {
   role_id?: true
   permission_id?: true
   is_active?: true
-  deleted_by?: true
-  is_deleted?: true
-  deleted_at?: true
   created_at?: true
   updated_at?: true
 }
@@ -121,9 +102,6 @@ export type Role_permissionCountAggregateInputType = {
   role_id?: true
   permission_id?: true
   is_active?: true
-  deleted_by?: true
-  is_deleted?: true
-  deleted_at?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -220,9 +198,6 @@ export type Role_permissionGroupByOutputType = {
   role_id: number
   permission_id: number
   is_active: boolean | null
-  deleted_by: number
-  is_deleted: boolean
-  deleted_at: Date | null
   created_at: Date
   updated_at: Date
   _count: Role_permissionCountAggregateOutputType | null
@@ -255,9 +230,6 @@ export type role_permissionWhereInput = {
   role_id?: Prisma.IntFilter<"role_permission"> | number
   permission_id?: Prisma.IntFilter<"role_permission"> | number
   is_active?: Prisma.BoolNullableFilter<"role_permission"> | boolean | null
-  deleted_by?: Prisma.IntFilter<"role_permission"> | number
-  is_deleted?: Prisma.BoolFilter<"role_permission"> | boolean
-  deleted_at?: Prisma.DateTimeNullableFilter<"role_permission"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"role_permission"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"role_permission"> | Date | string
   roles?: Prisma.XOR<Prisma.RolesScalarRelationFilter, Prisma.rolesWhereInput>
@@ -269,9 +241,6 @@ export type role_permissionOrderByWithRelationInput = {
   role_id?: Prisma.SortOrder
   permission_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   roles?: Prisma.rolesOrderByWithRelationInput
@@ -286,9 +255,6 @@ export type role_permissionWhereUniqueInput = Prisma.AtLeast<{
   role_id?: Prisma.IntFilter<"role_permission"> | number
   permission_id?: Prisma.IntFilter<"role_permission"> | number
   is_active?: Prisma.BoolNullableFilter<"role_permission"> | boolean | null
-  deleted_by?: Prisma.IntFilter<"role_permission"> | number
-  is_deleted?: Prisma.BoolFilter<"role_permission"> | boolean
-  deleted_at?: Prisma.DateTimeNullableFilter<"role_permission"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"role_permission"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"role_permission"> | Date | string
   roles?: Prisma.XOR<Prisma.RolesScalarRelationFilter, Prisma.rolesWhereInput>
@@ -300,9 +266,6 @@ export type role_permissionOrderByWithAggregationInput = {
   role_id?: Prisma.SortOrder
   permission_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrderInput | Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.role_permissionCountOrderByAggregateInput
@@ -320,18 +283,12 @@ export type role_permissionScalarWhereWithAggregatesInput = {
   role_id?: Prisma.IntWithAggregatesFilter<"role_permission"> | number
   permission_id?: Prisma.IntWithAggregatesFilter<"role_permission"> | number
   is_active?: Prisma.BoolNullableWithAggregatesFilter<"role_permission"> | boolean | null
-  deleted_by?: Prisma.IntWithAggregatesFilter<"role_permission"> | number
-  is_deleted?: Prisma.BoolWithAggregatesFilter<"role_permission"> | boolean
-  deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"role_permission"> | Date | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"role_permission"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"role_permission"> | Date | string
 }
 
 export type role_permissionCreateInput = {
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
   roles: Prisma.rolesCreateNestedOneWithoutRole_permissionInput
@@ -343,18 +300,12 @@ export type role_permissionUncheckedCreateInput = {
   role_id: number
   permission_id: number
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
 
 export type role_permissionUpdateInput = {
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.rolesUpdateOneRequiredWithoutRole_permissionNestedInput
@@ -366,9 +317,6 @@ export type role_permissionUncheckedUpdateInput = {
   role_id?: Prisma.IntFieldUpdateOperationsInput | number
   permission_id?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -378,18 +326,12 @@ export type role_permissionCreateManyInput = {
   role_id: number
   permission_id: number
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
 
 export type role_permissionUpdateManyMutationInput = {
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -399,9 +341,6 @@ export type role_permissionUncheckedUpdateManyInput = {
   role_id?: Prisma.IntFieldUpdateOperationsInput | number
   permission_id?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -421,9 +360,6 @@ export type role_permissionCountOrderByAggregateInput = {
   role_id?: Prisma.SortOrder
   permission_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -432,7 +368,6 @@ export type role_permissionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   role_id?: Prisma.SortOrder
   permission_id?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
 }
 
 export type role_permissionMaxOrderByAggregateInput = {
@@ -440,9 +375,6 @@ export type role_permissionMaxOrderByAggregateInput = {
   role_id?: Prisma.SortOrder
   permission_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -452,9 +384,6 @@ export type role_permissionMinOrderByAggregateInput = {
   role_id?: Prisma.SortOrder
   permission_id?: Prisma.SortOrder
   is_active?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -463,7 +392,6 @@ export type role_permissionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   role_id?: Prisma.SortOrder
   permission_id?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
 }
 
 export type role_permissionCreateNestedManyWithoutPermissionsInput = {
@@ -552,9 +480,6 @@ export type role_permissionUncheckedUpdateManyWithoutRolesNestedInput = {
 
 export type role_permissionCreateWithoutPermissionsInput = {
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
   roles: Prisma.rolesCreateNestedOneWithoutRole_permissionInput
@@ -564,9 +489,6 @@ export type role_permissionUncheckedCreateWithoutPermissionsInput = {
   id?: number
   role_id: number
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -605,18 +527,12 @@ export type role_permissionScalarWhereInput = {
   role_id?: Prisma.IntFilter<"role_permission"> | number
   permission_id?: Prisma.IntFilter<"role_permission"> | number
   is_active?: Prisma.BoolNullableFilter<"role_permission"> | boolean | null
-  deleted_by?: Prisma.IntFilter<"role_permission"> | number
-  is_deleted?: Prisma.BoolFilter<"role_permission"> | boolean
-  deleted_at?: Prisma.DateTimeNullableFilter<"role_permission"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"role_permission"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"role_permission"> | Date | string
 }
 
 export type role_permissionCreateWithoutRolesInput = {
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
   permissions: Prisma.permissionsCreateNestedOneWithoutRole_permissionInput
@@ -626,9 +542,6 @@ export type role_permissionUncheckedCreateWithoutRolesInput = {
   id?: number
   permission_id: number
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -663,18 +576,12 @@ export type role_permissionCreateManyPermissionsInput = {
   id?: number
   role_id: number
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
 
 export type role_permissionUpdateWithoutPermissionsInput = {
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.rolesUpdateOneRequiredWithoutRole_permissionNestedInput
@@ -684,9 +591,6 @@ export type role_permissionUncheckedUpdateWithoutPermissionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   role_id?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -695,9 +599,6 @@ export type role_permissionUncheckedUpdateManyWithoutPermissionsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   role_id?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -706,18 +607,12 @@ export type role_permissionCreateManyRolesInput = {
   id?: number
   permission_id: number
   is_active?: boolean | null
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
 
 export type role_permissionUpdateWithoutRolesInput = {
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   permissions?: Prisma.permissionsUpdateOneRequiredWithoutRole_permissionNestedInput
@@ -727,9 +622,6 @@ export type role_permissionUncheckedUpdateWithoutRolesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   permission_id?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -738,9 +630,6 @@ export type role_permissionUncheckedUpdateManyWithoutRolesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   permission_id?: Prisma.IntFieldUpdateOperationsInput | number
   is_active?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -752,9 +641,6 @@ export type role_permissionSelect<ExtArgs extends runtime.Types.Extensions.Inter
   role_id?: boolean
   permission_id?: boolean
   is_active?: boolean
-  deleted_by?: boolean
-  is_deleted?: boolean
-  deleted_at?: boolean
   created_at?: boolean
   updated_at?: boolean
   roles?: boolean | Prisma.rolesDefaultArgs<ExtArgs>
@@ -768,14 +654,11 @@ export type role_permissionSelectScalar = {
   role_id?: boolean
   permission_id?: boolean
   is_active?: boolean
-  deleted_by?: boolean
-  is_deleted?: boolean
-  deleted_at?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type role_permissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "role_id" | "permission_id" | "is_active" | "deleted_by" | "is_deleted" | "deleted_at" | "created_at" | "updated_at", ExtArgs["result"]["role_permission"]>
+export type role_permissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "role_id" | "permission_id" | "is_active" | "created_at" | "updated_at", ExtArgs["result"]["role_permission"]>
 export type role_permissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | Prisma.rolesDefaultArgs<ExtArgs>
   permissions?: boolean | Prisma.permissionsDefaultArgs<ExtArgs>
@@ -792,9 +675,6 @@ export type $role_permissionPayload<ExtArgs extends runtime.Types.Extensions.Int
     role_id: number
     permission_id: number
     is_active: boolean | null
-    deleted_by: number
-    is_deleted: boolean
-    deleted_at: Date | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["role_permission"]>
@@ -1172,9 +1052,6 @@ export interface role_permissionFieldRefs {
   readonly role_id: Prisma.FieldRef<"role_permission", 'Int'>
   readonly permission_id: Prisma.FieldRef<"role_permission", 'Int'>
   readonly is_active: Prisma.FieldRef<"role_permission", 'Boolean'>
-  readonly deleted_by: Prisma.FieldRef<"role_permission", 'Int'>
-  readonly is_deleted: Prisma.FieldRef<"role_permission", 'Boolean'>
-  readonly deleted_at: Prisma.FieldRef<"role_permission", 'DateTime'>
   readonly created_at: Prisma.FieldRef<"role_permission", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"role_permission", 'DateTime'>
 }

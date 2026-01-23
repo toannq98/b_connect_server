@@ -28,12 +28,10 @@ export type AggregatePermissions = {
 
 export type PermissionsAvgAggregateOutputType = {
   id: number | null
-  deleted_by: number | null
 }
 
 export type PermissionsSumAggregateOutputType = {
   id: number | null
-  deleted_by: number | null
 }
 
 export type PermissionsMinAggregateOutputType = {
@@ -43,9 +41,6 @@ export type PermissionsMinAggregateOutputType = {
   endpoint: string | null
   method: string | null
   module: string | null
-  deleted_by: number | null
-  is_deleted: boolean | null
-  deleted_at: Date | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -57,9 +52,6 @@ export type PermissionsMaxAggregateOutputType = {
   endpoint: string | null
   method: string | null
   module: string | null
-  deleted_by: number | null
-  is_deleted: boolean | null
-  deleted_at: Date | null
   created_at: Date | null
   updated_at: Date | null
 }
@@ -71,9 +63,6 @@ export type PermissionsCountAggregateOutputType = {
   endpoint: number
   method: number
   module: number
-  deleted_by: number
-  is_deleted: number
-  deleted_at: number
   created_at: number
   updated_at: number
   _all: number
@@ -82,12 +71,10 @@ export type PermissionsCountAggregateOutputType = {
 
 export type PermissionsAvgAggregateInputType = {
   id?: true
-  deleted_by?: true
 }
 
 export type PermissionsSumAggregateInputType = {
   id?: true
-  deleted_by?: true
 }
 
 export type PermissionsMinAggregateInputType = {
@@ -97,9 +84,6 @@ export type PermissionsMinAggregateInputType = {
   endpoint?: true
   method?: true
   module?: true
-  deleted_by?: true
-  is_deleted?: true
-  deleted_at?: true
   created_at?: true
   updated_at?: true
 }
@@ -111,9 +95,6 @@ export type PermissionsMaxAggregateInputType = {
   endpoint?: true
   method?: true
   module?: true
-  deleted_by?: true
-  is_deleted?: true
-  deleted_at?: true
   created_at?: true
   updated_at?: true
 }
@@ -125,9 +106,6 @@ export type PermissionsCountAggregateInputType = {
   endpoint?: true
   method?: true
   module?: true
-  deleted_by?: true
-  is_deleted?: true
-  deleted_at?: true
   created_at?: true
   updated_at?: true
   _all?: true
@@ -226,9 +204,6 @@ export type PermissionsGroupByOutputType = {
   endpoint: string
   method: string
   module: string
-  deleted_by: number
-  is_deleted: boolean
-  deleted_at: Date | null
   created_at: Date
   updated_at: Date
   _count: PermissionsCountAggregateOutputType | null
@@ -263,9 +238,6 @@ export type permissionsWhereInput = {
   endpoint?: Prisma.StringFilter<"permissions"> | string
   method?: Prisma.StringFilter<"permissions"> | string
   module?: Prisma.StringFilter<"permissions"> | string
-  deleted_by?: Prisma.IntFilter<"permissions"> | number
-  is_deleted?: Prisma.BoolFilter<"permissions"> | boolean
-  deleted_at?: Prisma.DateTimeNullableFilter<"permissions"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"permissions"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"permissions"> | Date | string
   role_permission?: Prisma.Role_permissionListRelationFilter
@@ -278,9 +250,6 @@ export type permissionsOrderByWithRelationInput = {
   endpoint?: Prisma.SortOrder
   method?: Prisma.SortOrder
   module?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   role_permission?: Prisma.role_permissionOrderByRelationAggregateInput
@@ -297,9 +266,6 @@ export type permissionsWhereUniqueInput = Prisma.AtLeast<{
   endpoint?: Prisma.StringFilter<"permissions"> | string
   method?: Prisma.StringFilter<"permissions"> | string
   module?: Prisma.StringFilter<"permissions"> | string
-  deleted_by?: Prisma.IntFilter<"permissions"> | number
-  is_deleted?: Prisma.BoolFilter<"permissions"> | boolean
-  deleted_at?: Prisma.DateTimeNullableFilter<"permissions"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"permissions"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"permissions"> | Date | string
   role_permission?: Prisma.Role_permissionListRelationFilter
@@ -312,9 +278,6 @@ export type permissionsOrderByWithAggregationInput = {
   endpoint?: Prisma.SortOrder
   method?: Prisma.SortOrder
   module?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
   _count?: Prisma.permissionsCountOrderByAggregateInput
@@ -334,9 +297,6 @@ export type permissionsScalarWhereWithAggregatesInput = {
   endpoint?: Prisma.StringWithAggregatesFilter<"permissions"> | string
   method?: Prisma.StringWithAggregatesFilter<"permissions"> | string
   module?: Prisma.StringWithAggregatesFilter<"permissions"> | string
-  deleted_by?: Prisma.IntWithAggregatesFilter<"permissions"> | number
-  is_deleted?: Prisma.BoolWithAggregatesFilter<"permissions"> | boolean
-  deleted_at?: Prisma.DateTimeNullableWithAggregatesFilter<"permissions"> | Date | string | null
   created_at?: Prisma.DateTimeWithAggregatesFilter<"permissions"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"permissions"> | Date | string
 }
@@ -347,9 +307,6 @@ export type permissionsCreateInput = {
   endpoint: string
   method: string
   module: string
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
   role_permission?: Prisma.role_permissionCreateNestedManyWithoutPermissionsInput
@@ -362,9 +319,6 @@ export type permissionsUncheckedCreateInput = {
   endpoint: string
   method: string
   module: string
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
   role_permission?: Prisma.role_permissionUncheckedCreateNestedManyWithoutPermissionsInput
@@ -376,9 +330,6 @@ export type permissionsUpdateInput = {
   endpoint?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role_permission?: Prisma.role_permissionUpdateManyWithoutPermissionsNestedInput
@@ -391,9 +342,6 @@ export type permissionsUncheckedUpdateInput = {
   endpoint?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   role_permission?: Prisma.role_permissionUncheckedUpdateManyWithoutPermissionsNestedInput
@@ -406,9 +354,6 @@ export type permissionsCreateManyInput = {
   endpoint: string
   method: string
   module: string
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -419,9 +364,6 @@ export type permissionsUpdateManyMutationInput = {
   endpoint?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -433,9 +375,6 @@ export type permissionsUncheckedUpdateManyInput = {
   endpoint?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -453,16 +392,12 @@ export type permissionsCountOrderByAggregateInput = {
   endpoint?: Prisma.SortOrder
   method?: Prisma.SortOrder
   module?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type permissionsAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
 }
 
 export type permissionsMaxOrderByAggregateInput = {
@@ -472,9 +407,6 @@ export type permissionsMaxOrderByAggregateInput = {
   endpoint?: Prisma.SortOrder
   method?: Prisma.SortOrder
   module?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
@@ -486,25 +418,17 @@ export type permissionsMinOrderByAggregateInput = {
   endpoint?: Prisma.SortOrder
   method?: Prisma.SortOrder
   module?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
-  is_deleted?: Prisma.SortOrder
-  deleted_at?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
 }
 
 export type permissionsSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  deleted_by?: Prisma.SortOrder
 }
 
 export type PermissionsScalarRelationFilter = {
   is?: Prisma.permissionsWhereInput
   isNot?: Prisma.permissionsWhereInput
-}
-
-export type StringFieldUpdateOperationsInput = {
-  set?: string
 }
 
 export type permissionsCreateNestedOneWithoutRole_permissionInput = {
@@ -527,9 +451,6 @@ export type permissionsCreateWithoutRole_permissionInput = {
   endpoint: string
   method: string
   module: string
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -541,9 +462,6 @@ export type permissionsUncheckedCreateWithoutRole_permissionInput = {
   endpoint: string
   method: string
   module: string
-  deleted_by?: number
-  is_deleted?: boolean
-  deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
 }
@@ -570,9 +488,6 @@ export type permissionsUpdateWithoutRole_permissionInput = {
   endpoint?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -584,9 +499,6 @@ export type permissionsUncheckedUpdateWithoutRole_permissionInput = {
   endpoint?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
-  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
-  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -629,9 +541,6 @@ export type permissionsSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   endpoint?: boolean
   method?: boolean
   module?: boolean
-  deleted_by?: boolean
-  is_deleted?: boolean
-  deleted_at?: boolean
   created_at?: boolean
   updated_at?: boolean
   role_permission?: boolean | Prisma.permissions$role_permissionArgs<ExtArgs>
@@ -647,14 +556,11 @@ export type permissionsSelectScalar = {
   endpoint?: boolean
   method?: boolean
   module?: boolean
-  deleted_by?: boolean
-  is_deleted?: boolean
-  deleted_at?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type permissionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "description" | "endpoint" | "method" | "module" | "deleted_by" | "is_deleted" | "deleted_at" | "created_at" | "updated_at", ExtArgs["result"]["permissions"]>
+export type permissionsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "description" | "endpoint" | "method" | "module" | "created_at" | "updated_at", ExtArgs["result"]["permissions"]>
 export type permissionsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   role_permission?: boolean | Prisma.permissions$role_permissionArgs<ExtArgs>
   _count?: boolean | Prisma.PermissionsCountOutputTypeDefaultArgs<ExtArgs>
@@ -672,9 +578,6 @@ export type $permissionsPayload<ExtArgs extends runtime.Types.Extensions.Interna
     endpoint: string
     method: string
     module: string
-    deleted_by: number
-    is_deleted: boolean
-    deleted_at: Date | null
     created_at: Date
     updated_at: Date
   }, ExtArgs["result"]["permissions"]>
@@ -1053,9 +956,6 @@ export interface permissionsFieldRefs {
   readonly endpoint: Prisma.FieldRef<"permissions", 'String'>
   readonly method: Prisma.FieldRef<"permissions", 'String'>
   readonly module: Prisma.FieldRef<"permissions", 'String'>
-  readonly deleted_by: Prisma.FieldRef<"permissions", 'Int'>
-  readonly is_deleted: Prisma.FieldRef<"permissions", 'Boolean'>
-  readonly deleted_at: Prisma.FieldRef<"permissions", 'DateTime'>
   readonly created_at: Prisma.FieldRef<"permissions", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"permissions", 'DateTime'>
 }

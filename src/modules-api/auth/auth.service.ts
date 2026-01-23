@@ -10,10 +10,13 @@ import { TokenService } from 'src/modules-system/token/token.service';
 import { RegisterDto } from './dto/register.dto';
 import * as bcrypt from 'bcrypt';
 import { LoginDto } from './dto/login.dto';
-import { AccessTokenPayload, AuthUser } from './types';
+import { AccessTokenPayload } from './types';
 import { omit } from 'src/common/helpers/omit.helper';
 import { GoogleProfile } from './types/google-profile.type';
 import { TokenDataDto } from './dto/token-data.dto';
+import { generateUniqueUsername } from 'src/common/helpers/function.helpler';
+import { User } from '../user/types';
+import { ChangePasswordDto } from './dto/change-password.dto';
 
 @Injectable()
 export class AuthService {
@@ -40,6 +43,7 @@ export class AuthService {
         email,
         password: hashPassword,
         full_name,
+        username: email.split('@')[0],
       },
     });
 
@@ -51,6 +55,8 @@ export class AuthService {
   }
 
   async login(loginDto: LoginDto) {
+    console.log('loginDto', loginDto);
+
     const { email, password } = loginDto;
 
     const user = await this.prismaService.users.findUnique({
@@ -74,7 +80,43 @@ export class AuthService {
 
     return this.tokenService.createTokens(user.id);
   }
-  async validateUserFromJwt(payload: AccessTokenPayload): Promise<AuthUser> {
+
+  async changePassword(userId: number, dto: ChangePasswordDto) {
+    const { newPassword } = dto;
+    // const { oldPassword, newPassword } = dto;
+
+    // const user = await this.prismaService.users.findUnique({
+    //   where: { id: userId },
+    // });
+
+    // if (!user) {
+    //   throw new NotFoundException('User not found');
+    // }
+
+    // if (!user.password) {
+    //   throw new ForbiddenException('This account uses social login');
+    // }
+
+    // const isMatch = await bcrypt.compare(oldPassword, user.password);
+
+    // if (!isMatch) {
+    //   throw new ForbiddenException('Old password is incorrect');
+    // }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+
+    await this.prismaService.users.update({
+      where: { id: userId },
+      data: {
+        password: hashedPassword,
+      },
+    });
+
+    return {
+      message: 'Password changed successfully',
+    };
+  }
+  async validateUserFromJwt(payload: AccessTokenPayload): Promise<User> {
     const user = await this.prismaService.users.findUnique({
       where: { id: payload.userId },
     });
@@ -87,13 +129,19 @@ export class AuthService {
       throw new UnauthorizedException("User don't exits");
     }
 
-    return omit(user, ['password']) as AuthUser;
+    return omit(user, ['password']) as User;
   }
   async validateGoogleUser(profile: GoogleProfile) {
     // 1. tìm user theo email
     let user = await this.prismaService.users.findUnique({
       where: { email: profile.email },
     });
+
+    const username = await generateUniqueUsername(
+      profile.firstName,
+      profile.lastName,
+      this.prismaService,
+    );
 
     // 2. nếu chưa có → tạo user mới
     if (!user) {
@@ -105,6 +153,7 @@ export class AuthService {
           google_id: profile.googleId,
           first_name: profile.firstName,
           last_name: profile.lastName,
+          username,
         },
       });
     }

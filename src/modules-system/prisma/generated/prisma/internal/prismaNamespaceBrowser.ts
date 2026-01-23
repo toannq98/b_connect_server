@@ -54,7 +54,9 @@ export const ModelName = {
   users: 'users',
   permissions: 'permissions',
   role_permission: 'role_permission',
-  roles: 'roles'
+  roles: 'roles',
+  friend_requests: 'friend_requests',
+  friends: 'friends'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -86,6 +88,7 @@ export const UsersScalarFieldEnum = {
   facebook_id: 'facebook_id',
   google_id: 'google_id',
   level: 'level',
+  role_id: 'role_id',
   racket_type: 'racket_type',
   shoe_type: 'shoe_type',
   birth_date: 'birth_date',
@@ -106,9 +109,6 @@ export const PermissionsScalarFieldEnum = {
   endpoint: 'endpoint',
   method: 'method',
   module: 'module',
-  deleted_by: 'deleted_by',
-  is_deleted: 'is_deleted',
-  deleted_at: 'deleted_at',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -121,9 +121,6 @@ export const Role_permissionScalarFieldEnum = {
   role_id: 'role_id',
   permission_id: 'permission_id',
   is_active: 'is_active',
-  deleted_by: 'deleted_by',
-  is_deleted: 'is_deleted',
-  deleted_at: 'deleted_at',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -144,6 +141,31 @@ export const RolesScalarFieldEnum = {
 } as const
 
 export type RolesScalarFieldEnum = (typeof RolesScalarFieldEnum)[keyof typeof RolesScalarFieldEnum]
+
+
+export const Friend_requestsScalarFieldEnum = {
+  id: 'id',
+  sender_id: 'sender_id',
+  receiver_id: 'receiver_id',
+  status: 'status',
+  requested_at: 'requested_at',
+  accepted_at: 'accepted_at',
+  rejected_at: 'rejected_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Friend_requestsScalarFieldEnum = (typeof Friend_requestsScalarFieldEnum)[keyof typeof Friend_requestsScalarFieldEnum]
+
+
+export const FriendsScalarFieldEnum = {
+  user_id: 'user_id',
+  friend_id: 'friend_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type FriendsScalarFieldEnum = (typeof FriendsScalarFieldEnum)[keyof typeof FriendsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -196,4 +218,11 @@ export const rolesOrderByRelevanceFieldEnum = {
 } as const
 
 export type rolesOrderByRelevanceFieldEnum = (typeof rolesOrderByRelevanceFieldEnum)[keyof typeof rolesOrderByRelevanceFieldEnum]
+
+
+export const friend_requestsOrderByRelevanceFieldEnum = {
+  status: 'status'
+} as const
+
+export type friend_requestsOrderByRelevanceFieldEnum = (typeof friend_requestsOrderByRelevanceFieldEnum)[keyof typeof friend_requestsOrderByRelevanceFieldEnum]
 

@@ -17,6 +17,8 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { TokenDataDto } from './dto/token-data.dto';
 import { GoogleProfile } from './types/google-profile.type';
+import { ChangePasswordDto } from './dto/change-password.dto';
+import { User } from '../user/types';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -34,6 +36,18 @@ export class AuthController {
   @Post('login')
   login(@Body() loginDto: LoginDto) {
     const result = this.authService.login(loginDto);
+    return result;
+  }
+
+  // @Public()
+  // @SkipPermission()
+  @Post('change-password')
+  async changePassword(@Req() req: Request, @Body() dto: ChangePasswordDto) {
+    const user = req.user as User;
+    const userId = user.id;
+
+    const result = await this.authService.changePassword(userId, dto);
+
     return result;
   }
 

@@ -17,7 +17,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
     let status = HttpStatus.INTERNAL_SERVER_ERROR;
     let message = 'Internal server error';
-    const errorCode = exception.errorCode || 'ERROR_INTERNAL_SERVER';
+    const errorCode = exception.errorCode;
 
     if (exception instanceof HttpException) {
     //   console.log('exception', exception);

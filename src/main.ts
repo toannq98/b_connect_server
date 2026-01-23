@@ -13,19 +13,19 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const jwtAuthGuard = app.get(JwtAuthGuard);
-  const permissionGuard = app.get(PermissionGuard);
+  // const permissionGuard = app.get(PermissionGuard);
   const responseInterceptor = app.get(ResponseInterceptor);
 
   app.enableCors({
     origin: 'http://localhost:5173',
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
   // enable global protected guard (jwt)
   app.useGlobalGuards(jwtAuthGuard);
   // enable global permission guard
-  app.useGlobalGuards(permissionGuard);
+  // app.useGlobalGuards(permissionGuard);
 
   app.useGlobalPipes(
     new ValidationPipe({
@@ -48,7 +48,7 @@ async function bootstrap() {
 
         return new AppException({
           message: message || 'Validation failed',
-          statusCode: 444,
+          statusCode: 400,
           errorCode: 'ERROR_VALIDATION',
         });
       },

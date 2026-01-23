@@ -29,12 +29,14 @@ export type AggregateUsers = {
 export type UsersAvgAggregateOutputType = {
   id: number | null
   level: number | null
+  role_id: number | null
   deleted_by: number | null
 }
 
 export type UsersSumAggregateOutputType = {
   id: number | null
   level: number | null
+  role_id: number | null
   deleted_by: number | null
 }
 
@@ -51,6 +53,7 @@ export type UsersMinAggregateOutputType = {
   facebook_id: string | null
   google_id: string | null
   level: number | null
+  role_id: number | null
   racket_type: string | null
   shoe_type: string | null
   birth_date: Date | null
@@ -74,6 +77,7 @@ export type UsersMaxAggregateOutputType = {
   facebook_id: string | null
   google_id: string | null
   level: number | null
+  role_id: number | null
   racket_type: string | null
   shoe_type: string | null
   birth_date: Date | null
@@ -97,6 +101,7 @@ export type UsersCountAggregateOutputType = {
   facebook_id: number
   google_id: number
   level: number
+  role_id: number
   racket_type: number
   shoe_type: number
   birth_date: number
@@ -112,12 +117,14 @@ export type UsersCountAggregateOutputType = {
 export type UsersAvgAggregateInputType = {
   id?: true
   level?: true
+  role_id?: true
   deleted_by?: true
 }
 
 export type UsersSumAggregateInputType = {
   id?: true
   level?: true
+  role_id?: true
   deleted_by?: true
 }
 
@@ -134,6 +141,7 @@ export type UsersMinAggregateInputType = {
   facebook_id?: true
   google_id?: true
   level?: true
+  role_id?: true
   racket_type?: true
   shoe_type?: true
   birth_date?: true
@@ -157,6 +165,7 @@ export type UsersMaxAggregateInputType = {
   facebook_id?: true
   google_id?: true
   level?: true
+  role_id?: true
   racket_type?: true
   shoe_type?: true
   birth_date?: true
@@ -180,6 +189,7 @@ export type UsersCountAggregateInputType = {
   facebook_id?: true
   google_id?: true
   level?: true
+  role_id?: true
   racket_type?: true
   shoe_type?: true
   birth_date?: true
@@ -280,7 +290,7 @@ export type usersGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
 export type UsersGroupByOutputType = {
   id: number
   email: string | null
-  username: string | null
+  username: string
   first_name: string | null
   last_name: string | null
   full_name: string | null
@@ -290,6 +300,7 @@ export type UsersGroupByOutputType = {
   facebook_id: string | null
   google_id: string | null
   level: number
+  role_id: number
   racket_type: string | null
   shoe_type: string | null
   birth_date: Date | null
@@ -326,7 +337,7 @@ export type usersWhereInput = {
   NOT?: Prisma.usersWhereInput | Prisma.usersWhereInput[]
   id?: Prisma.IntFilter<"users"> | number
   email?: Prisma.StringNullableFilter<"users"> | string | null
-  username?: Prisma.StringNullableFilter<"users"> | string | null
+  username?: Prisma.StringFilter<"users"> | string
   first_name?: Prisma.StringNullableFilter<"users"> | string | null
   last_name?: Prisma.StringNullableFilter<"users"> | string | null
   full_name?: Prisma.StringNullableFilter<"users"> | string | null
@@ -336,6 +347,7 @@ export type usersWhereInput = {
   facebook_id?: Prisma.StringNullableFilter<"users"> | string | null
   google_id?: Prisma.StringNullableFilter<"users"> | string | null
   level?: Prisma.IntFilter<"users"> | number
+  role_id?: Prisma.IntFilter<"users"> | number
   racket_type?: Prisma.StringNullableFilter<"users"> | string | null
   shoe_type?: Prisma.StringNullableFilter<"users"> | string | null
   birth_date?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
@@ -344,12 +356,16 @@ export type usersWhereInput = {
   deleted_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"users"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"users"> | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.Friend_requestsListRelationFilter
+  friend_requests_friend_requests_sender_idTousers?: Prisma.Friend_requestsListRelationFilter
+  friends_friends_friend_idTousers?: Prisma.FriendsListRelationFilter
+  friends_friends_user_idTousers?: Prisma.FriendsListRelationFilter
 }
 
 export type usersOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
-  username?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrder
   first_name?: Prisma.SortOrderInput | Prisma.SortOrder
   last_name?: Prisma.SortOrderInput | Prisma.SortOrder
   full_name?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -359,6 +375,7 @@ export type usersOrderByWithRelationInput = {
   facebook_id?: Prisma.SortOrderInput | Prisma.SortOrder
   google_id?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrder
+  role_id?: Prisma.SortOrder
   racket_type?: Prisma.SortOrderInput | Prisma.SortOrder
   shoe_type?: Prisma.SortOrderInput | Prisma.SortOrder
   birth_date?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -367,6 +384,10 @@ export type usersOrderByWithRelationInput = {
   deleted_at?: Prisma.SortOrderInput | Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsOrderByRelationAggregateInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsOrderByRelationAggregateInput
+  friends_friends_friend_idTousers?: Prisma.friendsOrderByRelationAggregateInput
+  friends_friends_user_idTousers?: Prisma.friendsOrderByRelationAggregateInput
   _relevance?: Prisma.usersOrderByRelevanceInput
 }
 
@@ -386,6 +407,7 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   gender?: Prisma.BoolNullableFilter<"users"> | boolean | null
   password?: Prisma.StringNullableFilter<"users"> | string | null
   level?: Prisma.IntFilter<"users"> | number
+  role_id?: Prisma.IntFilter<"users"> | number
   racket_type?: Prisma.StringNullableFilter<"users"> | string | null
   shoe_type?: Prisma.StringNullableFilter<"users"> | string | null
   birth_date?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
@@ -394,12 +416,16 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   deleted_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
   created_at?: Prisma.DateTimeFilter<"users"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"users"> | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.Friend_requestsListRelationFilter
+  friend_requests_friend_requests_sender_idTousers?: Prisma.Friend_requestsListRelationFilter
+  friends_friends_friend_idTousers?: Prisma.FriendsListRelationFilter
+  friends_friends_user_idTousers?: Prisma.FriendsListRelationFilter
 }, "id" | "email" | "username" | "facebook_id" | "google_id">
 
 export type usersOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
-  username?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrder
   first_name?: Prisma.SortOrderInput | Prisma.SortOrder
   last_name?: Prisma.SortOrderInput | Prisma.SortOrder
   full_name?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -409,6 +435,7 @@ export type usersOrderByWithAggregationInput = {
   facebook_id?: Prisma.SortOrderInput | Prisma.SortOrder
   google_id?: Prisma.SortOrderInput | Prisma.SortOrder
   level?: Prisma.SortOrder
+  role_id?: Prisma.SortOrder
   racket_type?: Prisma.SortOrderInput | Prisma.SortOrder
   shoe_type?: Prisma.SortOrderInput | Prisma.SortOrder
   birth_date?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -430,7 +457,7 @@ export type usersScalarWhereWithAggregatesInput = {
   NOT?: Prisma.usersScalarWhereWithAggregatesInput | Prisma.usersScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"users"> | number
   email?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
-  username?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
+  username?: Prisma.StringWithAggregatesFilter<"users"> | string
   first_name?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   last_name?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   full_name?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
@@ -440,6 +467,7 @@ export type usersScalarWhereWithAggregatesInput = {
   facebook_id?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   google_id?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   level?: Prisma.IntWithAggregatesFilter<"users"> | number
+  role_id?: Prisma.IntWithAggregatesFilter<"users"> | number
   racket_type?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   shoe_type?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
   birth_date?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
@@ -452,7 +480,7 @@ export type usersScalarWhereWithAggregatesInput = {
 
 export type usersCreateInput = {
   email?: string | null
-  username?: string | null
+  username: string
   first_name?: string | null
   last_name?: string | null
   full_name?: string | null
@@ -462,6 +490,7 @@ export type usersCreateInput = {
   facebook_id?: string | null
   google_id?: string | null
   level?: number
+  role_id?: number
   racket_type?: string | null
   shoe_type?: string | null
   birth_date?: Date | string | null
@@ -470,12 +499,16 @@ export type usersCreateInput = {
   deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
 }
 
 export type usersUncheckedCreateInput = {
   id?: number
   email?: string | null
-  username?: string | null
+  username: string
   first_name?: string | null
   last_name?: string | null
   full_name?: string | null
@@ -485,6 +518,7 @@ export type usersUncheckedCreateInput = {
   facebook_id?: string | null
   google_id?: string | null
   level?: number
+  role_id?: number
   racket_type?: string | null
   shoe_type?: string | null
   birth_date?: Date | string | null
@@ -493,11 +527,15 @@ export type usersUncheckedCreateInput = {
   deleted_at?: Date | string | null
   created_at?: Date | string
   updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
 }
 
 export type usersUpdateInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -507,6 +545,7 @@ export type usersUpdateInput = {
   facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
   racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -515,12 +554,16 @@ export type usersUpdateInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -530,6 +573,7 @@ export type usersUncheckedUpdateInput = {
   facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
   racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -538,12 +582,16 @@ export type usersUncheckedUpdateInput = {
   deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
 }
 
 export type usersCreateManyInput = {
   id?: number
   email?: string | null
-  username?: string | null
+  username: string
   first_name?: string | null
   last_name?: string | null
   full_name?: string | null
@@ -553,6 +601,7 @@ export type usersCreateManyInput = {
   facebook_id?: string | null
   google_id?: string | null
   level?: number
+  role_id?: number
   racket_type?: string | null
   shoe_type?: string | null
   birth_date?: Date | string | null
@@ -565,7 +614,7 @@ export type usersCreateManyInput = {
 
 export type usersUpdateManyMutationInput = {
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -575,6 +624,7 @@ export type usersUpdateManyMutationInput = {
   facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
   racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -588,7 +638,7 @@ export type usersUpdateManyMutationInput = {
 export type usersUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -598,6 +648,7 @@ export type usersUncheckedUpdateManyInput = {
   facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
   racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -627,6 +678,7 @@ export type usersCountOrderByAggregateInput = {
   facebook_id?: Prisma.SortOrder
   google_id?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  role_id?: Prisma.SortOrder
   racket_type?: Prisma.SortOrder
   shoe_type?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
@@ -640,6 +692,7 @@ export type usersCountOrderByAggregateInput = {
 export type usersAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  role_id?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
 }
 
@@ -656,6 +709,7 @@ export type usersMaxOrderByAggregateInput = {
   facebook_id?: Prisma.SortOrder
   google_id?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  role_id?: Prisma.SortOrder
   racket_type?: Prisma.SortOrder
   shoe_type?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
@@ -679,6 +733,7 @@ export type usersMinOrderByAggregateInput = {
   facebook_id?: Prisma.SortOrder
   google_id?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  role_id?: Prisma.SortOrder
   racket_type?: Prisma.SortOrder
   shoe_type?: Prisma.SortOrder
   birth_date?: Prisma.SortOrder
@@ -692,11 +747,21 @@ export type usersMinOrderByAggregateInput = {
 export type usersSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   level?: Prisma.SortOrder
+  role_id?: Prisma.SortOrder
   deleted_by?: Prisma.SortOrder
+}
+
+export type UsersScalarRelationFilter = {
+  is?: Prisma.usersWhereInput
+  isNot?: Prisma.usersWhereInput
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type StringFieldUpdateOperationsInput = {
+  set?: string
 }
 
 export type NullableBoolFieldUpdateOperationsInput = {
@@ -723,6 +788,606 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type usersCreateNestedOneWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriend_requests_friend_requests_receiver_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_sender_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_sender_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriend_requests_friend_requests_sender_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutFriend_requests_friend_requests_receiver_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriend_requests_friend_requests_receiver_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutFriend_requests_friend_requests_receiver_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutFriend_requests_friend_requests_receiver_idTousersInput, Prisma.usersUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput>, Prisma.usersUncheckedUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput>
+}
+
+export type usersUpdateOneRequiredWithoutFriend_requests_friend_requests_sender_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_sender_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_sender_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriend_requests_friend_requests_sender_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutFriend_requests_friend_requests_sender_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutFriend_requests_friend_requests_sender_idTousersInput, Prisma.usersUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput>, Prisma.usersUncheckedUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput>
+}
+
+export type usersCreateNestedOneWithoutFriends_friends_friend_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_friend_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_friend_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriends_friends_friend_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutFriends_friends_user_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_user_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_user_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriends_friends_user_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneRequiredWithoutFriends_friends_friend_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_friend_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_friend_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriends_friends_friend_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutFriends_friends_friend_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutFriends_friends_friend_idTousersInput, Prisma.usersUpdateWithoutFriends_friends_friend_idTousersInput>, Prisma.usersUncheckedUpdateWithoutFriends_friends_friend_idTousersInput>
+}
+
+export type usersUpdateOneRequiredWithoutFriends_friends_user_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_user_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_user_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutFriends_friends_user_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutFriends_friends_user_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutFriends_friends_user_idTousersInput, Prisma.usersUpdateWithoutFriends_friends_user_idTousersInput>, Prisma.usersUncheckedUpdateWithoutFriends_friends_user_idTousersInput>
+}
+
+export type usersCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+}
+
+export type usersUncheckedCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  id?: number
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+}
+
+export type usersCreateOrConnectWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput>
+}
+
+export type usersCreateWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+}
+
+export type usersUncheckedCreateWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  id?: number
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+}
+
+export type usersCreateOrConnectWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_sender_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_sender_idTousersInput>
+}
+
+export type usersUpsertWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput>
+}
+
+export type usersUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+}
+
+export type usersUpsertWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriend_requests_friend_requests_sender_idTousersInput, Prisma.usersUncheckedCreateWithoutFriend_requests_friend_requests_sender_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput>
+}
+
+export type usersUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+}
+
+export type usersCreateWithoutFriends_friends_friend_idTousersInput = {
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+}
+
+export type usersUncheckedCreateWithoutFriends_friends_friend_idTousersInput = {
+  id?: number
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+}
+
+export type usersCreateOrConnectWithoutFriends_friends_friend_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_friend_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_friend_idTousersInput>
+}
+
+export type usersCreateWithoutFriends_friends_user_idTousersInput = {
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+}
+
+export type usersUncheckedCreateWithoutFriends_friends_user_idTousersInput = {
+  id?: number
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+}
+
+export type usersCreateOrConnectWithoutFriends_friends_user_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_user_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_user_idTousersInput>
+}
+
+export type usersUpsertWithoutFriends_friends_friend_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutFriends_friends_friend_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriends_friends_friend_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_friend_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_friend_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutFriends_friends_friend_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutFriends_friends_friend_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriends_friends_friend_idTousersInput>
+}
+
+export type usersUpdateWithoutFriends_friends_friend_idTousersInput = {
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutFriends_friends_friend_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+}
+
+export type usersUpsertWithoutFriends_friends_user_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutFriends_friends_user_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriends_friends_user_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutFriends_friends_user_idTousersInput, Prisma.usersUncheckedCreateWithoutFriends_friends_user_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutFriends_friends_user_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutFriends_friends_user_idTousersInput, Prisma.usersUncheckedUpdateWithoutFriends_friends_user_idTousersInput>
+}
+
+export type usersUpdateWithoutFriends_friends_user_idTousersInput = {
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutFriends_friends_user_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+}
+
+
+/**
+ * Count Type UsersCountOutputType
+ */
+
+export type UsersCountOutputType = {
+  friend_requests_friend_requests_receiver_idTousers: number
+  friend_requests_friend_requests_sender_idTousers: number
+  friends_friends_friend_idTousers: number
+  friends_friends_user_idTousers: number
+}
+
+export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  friend_requests_friend_requests_receiver_idTousers?: boolean | UsersCountOutputTypeCountFriend_requests_friend_requests_receiver_idTousersArgs
+  friend_requests_friend_requests_sender_idTousers?: boolean | UsersCountOutputTypeCountFriend_requests_friend_requests_sender_idTousersArgs
+  friends_friends_friend_idTousers?: boolean | UsersCountOutputTypeCountFriends_friends_friend_idTousersArgs
+  friends_friends_user_idTousers?: boolean | UsersCountOutputTypeCountFriends_friends_user_idTousersArgs
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UsersCountOutputType
+   */
+  select?: Prisma.UsersCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFriend_requests_friend_requests_receiver_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.friend_requestsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFriend_requests_friend_requests_sender_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.friend_requestsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFriends_friends_friend_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.friendsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountFriends_friends_user_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.friendsWhereInput
+}
 
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -738,6 +1403,7 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   facebook_id?: boolean
   google_id?: boolean
   level?: boolean
+  role_id?: boolean
   racket_type?: boolean
   shoe_type?: boolean
   birth_date?: boolean
@@ -746,6 +1412,11 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   deleted_at?: boolean
   created_at?: boolean
   updated_at?: boolean
+  friend_requests_friend_requests_receiver_idTousers?: boolean | Prisma.users$friend_requests_friend_requests_receiver_idTousersArgs<ExtArgs>
+  friend_requests_friend_requests_sender_idTousers?: boolean | Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs>
+  friends_friends_friend_idTousers?: boolean | Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs>
+  friends_friends_user_idTousers?: boolean | Prisma.users$friends_friends_user_idTousersArgs<ExtArgs>
+  _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
 
@@ -763,6 +1434,7 @@ export type usersSelectScalar = {
   facebook_id?: boolean
   google_id?: boolean
   level?: boolean
+  role_id?: boolean
   racket_type?: boolean
   shoe_type?: boolean
   birth_date?: boolean
@@ -773,15 +1445,27 @@ export type usersSelectScalar = {
   updated_at?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "first_name" | "last_name" | "full_name" | "avatar" | "gender" | "password" | "facebook_id" | "google_id" | "level" | "racket_type" | "shoe_type" | "birth_date" | "deleted_by" | "is_deleted" | "deleted_at" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "username" | "first_name" | "last_name" | "full_name" | "avatar" | "gender" | "password" | "facebook_id" | "google_id" | "level" | "role_id" | "racket_type" | "shoe_type" | "birth_date" | "deleted_by" | "is_deleted" | "deleted_at" | "created_at" | "updated_at", ExtArgs["result"]["users"]>
+export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  friend_requests_friend_requests_receiver_idTousers?: boolean | Prisma.users$friend_requests_friend_requests_receiver_idTousersArgs<ExtArgs>
+  friend_requests_friend_requests_sender_idTousers?: boolean | Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs>
+  friends_friends_friend_idTousers?: boolean | Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs>
+  friends_friends_user_idTousers?: boolean | Prisma.users$friends_friends_user_idTousersArgs<ExtArgs>
+  _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "users"
-  objects: {}
+  objects: {
+    friend_requests_friend_requests_receiver_idTousers: Prisma.$friend_requestsPayload<ExtArgs>[]
+    friend_requests_friend_requests_sender_idTousers: Prisma.$friend_requestsPayload<ExtArgs>[]
+    friends_friends_friend_idTousers: Prisma.$friendsPayload<ExtArgs>[]
+    friends_friends_user_idTousers: Prisma.$friendsPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     email: string | null
-    username: string | null
+    username: string
     first_name: string | null
     last_name: string | null
     full_name: string | null
@@ -791,6 +1475,7 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     facebook_id: string | null
     google_id: string | null
     level: number
+    role_id: number
     racket_type: string | null
     shoe_type: string | null
     birth_date: Date | null
@@ -1139,6 +1824,10 @@ readonly fields: usersFieldRefs;
  */
 export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  friend_requests_friend_requests_receiver_idTousers<T extends Prisma.users$friend_requests_friend_requests_receiver_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friend_requests_friend_requests_receiver_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friend_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friend_requests_friend_requests_sender_idTousers<T extends Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friend_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friends_friends_friend_idTousers<T extends Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friendsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  friends_friends_user_idTousers<T extends Prisma.users$friends_friends_user_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friends_friends_user_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friendsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1180,6 +1869,7 @@ export interface usersFieldRefs {
   readonly facebook_id: Prisma.FieldRef<"users", 'String'>
   readonly google_id: Prisma.FieldRef<"users", 'String'>
   readonly level: Prisma.FieldRef<"users", 'Int'>
+  readonly role_id: Prisma.FieldRef<"users", 'Int'>
   readonly racket_type: Prisma.FieldRef<"users", 'String'>
   readonly shoe_type: Prisma.FieldRef<"users", 'String'>
   readonly birth_date: Prisma.FieldRef<"users", 'DateTime'>
@@ -1205,6 +1895,10 @@ export type usersFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter, which users to fetch.
    */
   where: Prisma.usersWhereUniqueInput
@@ -1223,6 +1917,10 @@ export type usersFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter, which users to fetch.
    */
   where: Prisma.usersWhereUniqueInput
@@ -1240,6 +1938,10 @@ export type usersFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
   /**
    * Filter, which users to fetch.
    */
@@ -1289,6 +1991,10 @@ export type usersFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter, which users to fetch.
    */
   where?: Prisma.usersWhereInput
@@ -1337,6 +2043,10 @@ export type usersFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter, which users to fetch.
    */
   where?: Prisma.usersWhereInput
@@ -1380,9 +2090,13 @@ export type usersCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * The data needed to create a users.
    */
-  data?: Prisma.XOR<Prisma.usersCreateInput, Prisma.usersUncheckedCreateInput>
+  data: Prisma.XOR<Prisma.usersCreateInput, Prisma.usersUncheckedCreateInput>
 }
 
 /**
@@ -1408,6 +2122,10 @@ export type usersUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
   /**
    * The data needed to update a users.
    */
@@ -1449,6 +2167,10 @@ export type usersUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * The filter to search for the users to update in case it exists.
    */
   where: Prisma.usersWhereUniqueInput
@@ -1475,6 +2197,10 @@ export type usersDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
+  /**
    * Filter which users to delete.
    */
   where: Prisma.usersWhereUniqueInput
@@ -1495,6 +2221,102 @@ export type usersDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * users.friend_requests_friend_requests_receiver_idTousers
+ */
+export type users$friend_requests_friend_requests_receiver_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the friend_requests
+   */
+  select?: Prisma.friend_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the friend_requests
+   */
+  omit?: Prisma.friend_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.friend_requestsInclude<ExtArgs> | null
+  where?: Prisma.friend_requestsWhereInput
+  orderBy?: Prisma.friend_requestsOrderByWithRelationInput | Prisma.friend_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.friend_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Friend_requestsScalarFieldEnum | Prisma.Friend_requestsScalarFieldEnum[]
+}
+
+/**
+ * users.friend_requests_friend_requests_sender_idTousers
+ */
+export type users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the friend_requests
+   */
+  select?: Prisma.friend_requestsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the friend_requests
+   */
+  omit?: Prisma.friend_requestsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.friend_requestsInclude<ExtArgs> | null
+  where?: Prisma.friend_requestsWhereInput
+  orderBy?: Prisma.friend_requestsOrderByWithRelationInput | Prisma.friend_requestsOrderByWithRelationInput[]
+  cursor?: Prisma.friend_requestsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.Friend_requestsScalarFieldEnum | Prisma.Friend_requestsScalarFieldEnum[]
+}
+
+/**
+ * users.friends_friends_friend_idTousers
+ */
+export type users$friends_friends_friend_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the friends
+   */
+  select?: Prisma.friendsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the friends
+   */
+  omit?: Prisma.friendsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.friendsInclude<ExtArgs> | null
+  where?: Prisma.friendsWhereInput
+  orderBy?: Prisma.friendsOrderByWithRelationInput | Prisma.friendsOrderByWithRelationInput[]
+  cursor?: Prisma.friendsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FriendsScalarFieldEnum | Prisma.FriendsScalarFieldEnum[]
+}
+
+/**
+ * users.friends_friends_user_idTousers
+ */
+export type users$friends_friends_user_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the friends
+   */
+  select?: Prisma.friendsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the friends
+   */
+  omit?: Prisma.friendsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.friendsInclude<ExtArgs> | null
+  where?: Prisma.friendsWhereInput
+  orderBy?: Prisma.friendsOrderByWithRelationInput | Prisma.friendsOrderByWithRelationInput[]
+  cursor?: Prisma.friendsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FriendsScalarFieldEnum | Prisma.FriendsScalarFieldEnum[]
+}
+
+/**
  * users without action
  */
 export type usersDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1506,4 +2328,8 @@ export type usersDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the users
    */
   omit?: Prisma.usersOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.usersInclude<ExtArgs> | null
 }

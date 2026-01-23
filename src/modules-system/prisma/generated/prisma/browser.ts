@@ -37,3 +37,13 @@ export type role_permission = Prisma.role_permissionModel
  * 
  */
 export type roles = Prisma.rolesModel
+/**
+ * Model friend_requests
+ * 
+ */
+export type friend_requests = Prisma.friend_requestsModel
+/**
+ * Model friends
+ * 
+ */
+export type friends = Prisma.friendsModel

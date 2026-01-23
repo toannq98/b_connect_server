@@ -387,7 +387,9 @@ export const ModelName = {
   users: 'users',
   permissions: 'permissions',
   role_permission: 'role_permission',
-  roles: 'roles'
+  roles: 'roles',
+  friend_requests: 'friend_requests',
+  friends: 'friends'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -403,7 +405,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "users" | "permissions" | "role_permission" | "roles"
+    modelProps: "users" | "permissions" | "role_permission" | "roles" | "friend_requests" | "friends"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -671,6 +673,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    friend_requests: {
+      payload: Prisma.$friend_requestsPayload<ExtArgs>
+      fields: Prisma.friend_requestsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.friend_requestsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.friend_requestsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload>
+        }
+        findFirst: {
+          args: Prisma.friend_requestsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.friend_requestsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload>
+        }
+        findMany: {
+          args: Prisma.friend_requestsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload>[]
+        }
+        create: {
+          args: Prisma.friend_requestsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload>
+        }
+        createMany: {
+          args: Prisma.friend_requestsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.friend_requestsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload>
+        }
+        update: {
+          args: Prisma.friend_requestsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload>
+        }
+        deleteMany: {
+          args: Prisma.friend_requestsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.friend_requestsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.friend_requestsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friend_requestsPayload>
+        }
+        aggregate: {
+          args: Prisma.Friend_requestsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFriend_requests>
+        }
+        groupBy: {
+          args: Prisma.friend_requestsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Friend_requestsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.friend_requestsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.Friend_requestsCountAggregateOutputType> | number
+        }
+      }
+    }
+    friends: {
+      payload: Prisma.$friendsPayload<ExtArgs>
+      fields: Prisma.friendsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.friendsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.friendsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload>
+        }
+        findFirst: {
+          args: Prisma.friendsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.friendsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload>
+        }
+        findMany: {
+          args: Prisma.friendsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload>[]
+        }
+        create: {
+          args: Prisma.friendsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload>
+        }
+        createMany: {
+          args: Prisma.friendsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.friendsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload>
+        }
+        update: {
+          args: Prisma.friendsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload>
+        }
+        deleteMany: {
+          args: Prisma.friendsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.friendsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.friendsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$friendsPayload>
+        }
+        aggregate: {
+          args: Prisma.FriendsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFriends>
+        }
+        groupBy: {
+          args: Prisma.friendsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FriendsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.friendsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FriendsCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -723,6 +857,7 @@ export const UsersScalarFieldEnum = {
   facebook_id: 'facebook_id',
   google_id: 'google_id',
   level: 'level',
+  role_id: 'role_id',
   racket_type: 'racket_type',
   shoe_type: 'shoe_type',
   birth_date: 'birth_date',
@@ -743,9 +878,6 @@ export const PermissionsScalarFieldEnum = {
   endpoint: 'endpoint',
   method: 'method',
   module: 'module',
-  deleted_by: 'deleted_by',
-  is_deleted: 'is_deleted',
-  deleted_at: 'deleted_at',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -758,9 +890,6 @@ export const Role_permissionScalarFieldEnum = {
   role_id: 'role_id',
   permission_id: 'permission_id',
   is_active: 'is_active',
-  deleted_by: 'deleted_by',
-  is_deleted: 'is_deleted',
-  deleted_at: 'deleted_at',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
@@ -781,6 +910,31 @@ export const RolesScalarFieldEnum = {
 } as const
 
 export type RolesScalarFieldEnum = (typeof RolesScalarFieldEnum)[keyof typeof RolesScalarFieldEnum]
+
+
+export const Friend_requestsScalarFieldEnum = {
+  id: 'id',
+  sender_id: 'sender_id',
+  receiver_id: 'receiver_id',
+  status: 'status',
+  requested_at: 'requested_at',
+  accepted_at: 'accepted_at',
+  rejected_at: 'rejected_at',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type Friend_requestsScalarFieldEnum = (typeof Friend_requestsScalarFieldEnum)[keyof typeof Friend_requestsScalarFieldEnum]
+
+
+export const FriendsScalarFieldEnum = {
+  user_id: 'user_id',
+  friend_id: 'friend_id',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type FriendsScalarFieldEnum = (typeof FriendsScalarFieldEnum)[keyof typeof FriendsScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -833,6 +987,13 @@ export const rolesOrderByRelevanceFieldEnum = {
 } as const
 
 export type rolesOrderByRelevanceFieldEnum = (typeof rolesOrderByRelevanceFieldEnum)[keyof typeof rolesOrderByRelevanceFieldEnum]
+
+
+export const friend_requestsOrderByRelevanceFieldEnum = {
+  status: 'status'
+} as const
+
+export type friend_requestsOrderByRelevanceFieldEnum = (typeof friend_requestsOrderByRelevanceFieldEnum)[keyof typeof friend_requestsOrderByRelevanceFieldEnum]
 
 
 
@@ -974,6 +1135,8 @@ export type GlobalOmitConfig = {
   permissions?: Prisma.permissionsOmit
   role_permission?: Prisma.role_permissionOmit
   roles?: Prisma.rolesOmit
+  friend_requests?: Prisma.friend_requestsOmit
+  friends?: Prisma.friendsOmit
 }
 
 /* Types for Logging */

@@ -1,8 +1,8 @@
-export interface AuthUser {
+export interface User {
   email: string | null;
   full_name: string | null;
   id: number;
-  username: string | null;
+  username: string;
   facebook_id: string | null;
   google_id: string | null;
   first_name: string | null;

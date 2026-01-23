@@ -1,7 +1,10 @@
 // src/prisma/prisma.service.ts
+import {
+  Injectable,
+  OnModuleDestroy,
+  OnModuleInit
+} from '@nestjs/common';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
-import { Injectable, OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { PrismaClient } from './generated/prisma/client';
 import {
   DATABASE_HOST,
   DATABASE_NAME,
@@ -9,6 +12,7 @@ import {
   DATABASE_PORT,
   DATABASE_USER,
 } from 'src/common/constant/app.constant';
+import { PrismaClient } from './generated/prisma/client';
 // import { PrismaClient } from '@prisma/client/extension';
 // import { PrismaClient } from '@prisma/client';
 
@@ -24,7 +28,23 @@ export class PrismaService
       user: DATABASE_USER,
       password: DATABASE_PASSWORD,
       database: DATABASE_NAME,
-      connectionLimit: 10,
+      connectionLimit: 5,
+      ssl: false,
+      allowPublicKeyRetrieval: true,
+      logger: {
+        // network: (info) => {
+        //   console.log('PrismaAdapterNetwork', info);
+        // },
+        // query: (info) => {
+        //   console.log('PrismaAdapterQuery', info);
+        // },
+        error: (error) => {
+          console.error('PrismaAdapterError', error);
+        },
+        // warning: (info) => {
+        //   console.warn('PrismaAdapterWarning', info);
+        // },
+      },
     });
     super({ adapter });
   }

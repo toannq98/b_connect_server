@@ -9,7 +9,7 @@ import {
 export class TokenService {
   createTokens(userId: number) {
     const accessToken = jwt.sign({ userId }, ACCESS_TOKEN_SECRET as string, {
-      expiresIn: '5s',
+      expiresIn: '7d',
     });
 
     const refreshToken = jwt.sign({ userId }, REFRESH_TOKEN_SECRET as string, {
