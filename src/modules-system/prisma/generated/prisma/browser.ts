@@ -47,3 +47,8 @@ export type friend_requests = Prisma.friend_requestsModel
  * 
  */
 export type friends = Prisma.friendsModel
+/**
+ * Model notifications
+ * 
+ */
+export type notifications = Prisma.notificationsModel

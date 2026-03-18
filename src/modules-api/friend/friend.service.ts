@@ -12,10 +12,16 @@ import { ListFriendQueryDto } from './dto/list-friend-query.dto';
 import { RejectFriendRequestDto } from './dto/reject-friend-request.dto';
 import { SendFriendRequestDto } from './dto/send-friend-request.dto';
 import { UnfriendDto } from './dto/unfriend.dto';
+import { NotificationService } from '../notification/notification.service';
+import { NotificationType } from '../notification/enums/notification-type.enum';
+import { NotificationEntityType } from '../notification/enums/notification-entity-type.enum';
 
 @Injectable()
 export class FriendService {
-  constructor(private readonly prismaService: PrismaService) {}
+  constructor(
+    private readonly prismaService: PrismaService,
+    private readonly notificationService: NotificationService,
+  ) {}
 
   async request(senderId: number, dto: SendFriendRequestDto) {
     const { receiverId } = dto;
@@ -92,7 +98,7 @@ export class FriendService {
 
     // 6️⃣ ♻️ REUSE RECORD nếu tồn tại
     if (lastRequest) {
-      await this.prismaService.friend_requests.update({
+      const updatedRequest = await this.prismaService.friend_requests.update({
         where: { id: lastRequest.id },
         data: {
           sender_id: senderId,
@@ -104,19 +110,39 @@ export class FriendService {
         },
       });
 
+      await this.notificationService.create({
+        userId: receiverId,
+        actorId: senderId,
+        type: NotificationType.FRIEND_REQUEST,
+        title: 'Friend request',
+        content: 'You have a new friend request',
+        entityType: NotificationEntityType.FRIEND_REQUEST,
+        entityId: updatedRequest.id,
+      });
+
       return {
         message: 'Friend request sent successfully',
       };
     }
 
     // 7️⃣ 🆕 CREATE nếu chưa từng có
-    await this.prismaService.friend_requests.create({
+    const request = await this.prismaService.friend_requests.create({
       data: {
         sender_id: senderId,
         receiver_id: receiverId,
         status: FriendRequestStatus.PENDING,
         requested_at: new Date(),
       },
+    });
+
+    await this.notificationService.create({
+      userId: receiverId,
+      actorId: senderId,
+      type: NotificationType.FRIEND_REQUEST,
+      title: 'Friend request',
+      content: 'You have a new friend request',
+      entityType: NotificationEntityType.FRIEND_REQUEST,
+      entityId: request.id,
     });
 
     return {
@@ -175,6 +201,22 @@ export class FriendService {
       }),
     ]);
 
+    await this.notificationService.markHandled({
+      userId: receiverId,
+      entityType: NotificationEntityType.FRIEND_REQUEST,
+      entityId: request.id,
+    });
+
+    await this.notificationService.create({
+      userId: senderId,
+      actorId: receiverId,
+      type: NotificationType.FRIEND_ACCEPTED,
+      title: 'Friend request accepted',
+      content: 'Đã chấp nhận lời mời kết bạn',
+      entityType: NotificationEntityType.FRIEND_REQUEST,
+      entityId: request.id,
+    });
+
     return {
       data: receiverFriend.users_friends_friend_idTousers,
     };
@@ -199,12 +241,22 @@ export class FriendService {
       });
     }
 
-    await this.prismaService.friend_requests.update({
-      where: { id: request.id },
-      data: {
-        status: FriendRequestStatus.CANCELED,
-      },
-    });
+    await this.prismaService.$transaction([
+      // update request
+      this.prismaService.friend_requests.update({
+        where: { id: request.id },
+        data: { status: FriendRequestStatus.CANCELED },
+      }),
+
+      // ✅ xoá notification friend request đã gửi cho receiver
+      this.prismaService.notifications.deleteMany({
+        where: {
+          user_id: receiverId,
+          entity_type: NotificationEntityType.FRIEND_REQUEST,
+          entity_id: request.id,
+        },
+      }),
+    ]);
 
     return {
       message: 'Friend request cancelled successfully',
@@ -230,10 +282,26 @@ export class FriendService {
       });
     }
 
-    await this.prismaService.friend_requests.update({
+    const updatedRequest = await this.prismaService.friend_requests.update({
       where: { id: request.id },
       data: { status: FriendRequestStatus.REJECTED, rejected_at: new Date() },
     });
+
+    await this.notificationService.markHandled({
+      userId: receiverId,
+      entityType: NotificationEntityType.FRIEND_REQUEST,
+      entityId: updatedRequest.id,
+    });
+
+    // await this.notificationService.create({
+    //   userId: senderId,
+    //   actorId: receiverId,
+    //   type: NotificationType.FRIEND_REJECTED,
+    //   title: 'Friend request rejected',
+    //   content: 'Your friend request has been rejected',
+    //   entityType: NotificationEntityType.FRIEND_REQUEST,
+    //   entityId: updatedRequest.id,
+    // });
 
     return {
       message: 'Friend request rejected',

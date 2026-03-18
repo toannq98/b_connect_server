@@ -360,6 +360,8 @@ export type usersWhereInput = {
   friend_requests_friend_requests_sender_idTousers?: Prisma.Friend_requestsListRelationFilter
   friends_friends_friend_idTousers?: Prisma.FriendsListRelationFilter
   friends_friends_user_idTousers?: Prisma.FriendsListRelationFilter
+  notifications_notifications_actor_idTousers?: Prisma.NotificationsListRelationFilter
+  notifications_notifications_user_idTousers?: Prisma.NotificationsListRelationFilter
 }
 
 export type usersOrderByWithRelationInput = {
@@ -388,6 +390,8 @@ export type usersOrderByWithRelationInput = {
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsOrderByRelationAggregateInput
   friends_friends_friend_idTousers?: Prisma.friendsOrderByRelationAggregateInput
   friends_friends_user_idTousers?: Prisma.friendsOrderByRelationAggregateInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsOrderByRelationAggregateInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsOrderByRelationAggregateInput
   _relevance?: Prisma.usersOrderByRelevanceInput
 }
 
@@ -420,6 +424,8 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   friend_requests_friend_requests_sender_idTousers?: Prisma.Friend_requestsListRelationFilter
   friends_friends_friend_idTousers?: Prisma.FriendsListRelationFilter
   friends_friends_user_idTousers?: Prisma.FriendsListRelationFilter
+  notifications_notifications_actor_idTousers?: Prisma.NotificationsListRelationFilter
+  notifications_notifications_user_idTousers?: Prisma.NotificationsListRelationFilter
 }, "id" | "email" | "username" | "facebook_id" | "google_id">
 
 export type usersOrderByWithAggregationInput = {
@@ -503,6 +509,8 @@ export type usersCreateInput = {
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersUncheckedCreateInput = {
@@ -531,6 +539,8 @@ export type usersUncheckedCreateInput = {
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersUpdateInput = {
@@ -558,6 +568,8 @@ export type usersUpdateInput = {
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersUncheckedUpdateInput = {
@@ -586,6 +598,8 @@ export type usersUncheckedUpdateInput = {
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersCreateManyInput = {
@@ -756,6 +770,11 @@ export type UsersScalarRelationFilter = {
   isNot?: Prisma.usersWhereInput
 }
 
+export type UsersNullableScalarRelationFilter = {
+  is?: Prisma.usersWhereInput | null
+  isNot?: Prisma.usersWhereInput | null
+}
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
@@ -844,6 +863,36 @@ export type usersUpdateOneRequiredWithoutFriends_friends_user_idTousersNestedInp
   update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutFriends_friends_user_idTousersInput, Prisma.usersUpdateWithoutFriends_friends_user_idTousersInput>, Prisma.usersUncheckedUpdateWithoutFriends_friends_user_idTousersInput>
 }
 
+export type usersCreateNestedOneWithoutNotifications_notifications_actor_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_actor_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_actor_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutNotifications_notifications_actor_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersCreateNestedOneWithoutNotifications_notifications_user_idTousersInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_user_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_user_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutNotifications_notifications_user_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+}
+
+export type usersUpdateOneWithoutNotifications_notifications_actor_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_actor_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_actor_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutNotifications_notifications_actor_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutNotifications_notifications_actor_idTousersInput
+  disconnect?: Prisma.usersWhereInput | boolean
+  delete?: Prisma.usersWhereInput | boolean
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutNotifications_notifications_actor_idTousersInput, Prisma.usersUpdateWithoutNotifications_notifications_actor_idTousersInput>, Prisma.usersUncheckedUpdateWithoutNotifications_notifications_actor_idTousersInput>
+}
+
+export type usersUpdateOneRequiredWithoutNotifications_notifications_user_idTousersNestedInput = {
+  create?: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_user_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_user_idTousersInput>
+  connectOrCreate?: Prisma.usersCreateOrConnectWithoutNotifications_notifications_user_idTousersInput
+  upsert?: Prisma.usersUpsertWithoutNotifications_notifications_user_idTousersInput
+  connect?: Prisma.usersWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.usersUpdateToOneWithWhereWithoutNotifications_notifications_user_idTousersInput, Prisma.usersUpdateWithoutNotifications_notifications_user_idTousersInput>, Prisma.usersUncheckedUpdateWithoutNotifications_notifications_user_idTousersInput>
+}
+
 export type usersCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
   email?: string | null
   username: string
@@ -868,6 +917,8 @@ export type usersCreateWithoutFriend_requests_friend_requests_receiver_idTousers
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersUncheckedCreateWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
@@ -895,6 +946,8 @@ export type usersUncheckedCreateWithoutFriend_requests_friend_requests_receiver_
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersCreateOrConnectWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
@@ -926,6 +979,8 @@ export type usersCreateWithoutFriend_requests_friend_requests_sender_idTousersIn
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersUncheckedCreateWithoutFriend_requests_friend_requests_sender_idTousersInput = {
@@ -953,6 +1008,8 @@ export type usersUncheckedCreateWithoutFriend_requests_friend_requests_sender_id
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersCreateOrConnectWithoutFriend_requests_friend_requests_sender_idTousersInput = {
@@ -995,6 +1052,8 @@ export type usersUpdateWithoutFriend_requests_friend_requests_receiver_idTousers
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_receiver_idTousersInput = {
@@ -1022,6 +1081,8 @@ export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_receiver_
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersUpsertWithoutFriend_requests_friend_requests_sender_idTousersInput = {
@@ -1059,6 +1120,8 @@ export type usersUpdateWithoutFriend_requests_friend_requests_sender_idTousersIn
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_sender_idTousersInput = {
@@ -1086,6 +1149,8 @@ export type usersUncheckedUpdateWithoutFriend_requests_friend_requests_sender_id
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersCreateWithoutFriends_friends_friend_idTousersInput = {
@@ -1112,6 +1177,8 @@ export type usersCreateWithoutFriends_friends_friend_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersUncheckedCreateWithoutFriends_friends_friend_idTousersInput = {
@@ -1139,6 +1206,8 @@ export type usersUncheckedCreateWithoutFriends_friends_friend_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersCreateOrConnectWithoutFriends_friends_friend_idTousersInput = {
@@ -1170,6 +1239,8 @@ export type usersCreateWithoutFriends_friends_user_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersUncheckedCreateWithoutFriends_friends_user_idTousersInput = {
@@ -1197,6 +1268,8 @@ export type usersUncheckedCreateWithoutFriends_friends_user_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_user_idTousersInput
 }
 
 export type usersCreateOrConnectWithoutFriends_friends_user_idTousersInput = {
@@ -1239,6 +1312,8 @@ export type usersUpdateWithoutFriends_friends_friend_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriends_friends_friend_idTousersInput = {
@@ -1266,6 +1341,8 @@ export type usersUncheckedUpdateWithoutFriends_friends_friend_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersUpsertWithoutFriends_friends_user_idTousersInput = {
@@ -1303,6 +1380,8 @@ export type usersUpdateWithoutFriends_friends_user_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
 }
 
 export type usersUncheckedUpdateWithoutFriends_friends_user_idTousersInput = {
@@ -1330,6 +1409,268 @@ export type usersUncheckedUpdateWithoutFriends_friends_user_idTousersInput = {
   friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
   friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
   friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
+}
+
+export type usersCreateWithoutNotifications_notifications_actor_idTousersInput = {
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_user_idTousersInput
+}
+
+export type usersUncheckedCreateWithoutNotifications_notifications_actor_idTousersInput = {
+  id?: number
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_user_idTousersInput
+}
+
+export type usersCreateOrConnectWithoutNotifications_notifications_actor_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_actor_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_actor_idTousersInput>
+}
+
+export type usersCreateWithoutNotifications_notifications_user_idTousersInput = {
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+}
+
+export type usersUncheckedCreateWithoutNotifications_notifications_user_idTousersInput = {
+  id?: number
+  email?: string | null
+  username: string
+  first_name?: string | null
+  last_name?: string | null
+  full_name?: string | null
+  avatar?: string | null
+  gender?: boolean | null
+  password?: string | null
+  facebook_id?: string | null
+  google_id?: string | null
+  level?: number
+  role_id?: number
+  racket_type?: string | null
+  shoe_type?: string | null
+  birth_date?: Date | string | null
+  deleted_by?: number
+  is_deleted?: boolean
+  deleted_at?: Date | string | null
+  created_at?: Date | string
+  updated_at?: Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_receiver_idTousersInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedCreateNestedManyWithoutUsers_friend_requests_sender_idTousersInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_friend_idTousersInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedCreateNestedManyWithoutUsers_friends_user_idTousersInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedCreateNestedManyWithoutUsers_notifications_actor_idTousersInput
+}
+
+export type usersCreateOrConnectWithoutNotifications_notifications_user_idTousersInput = {
+  where: Prisma.usersWhereUniqueInput
+  create: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_user_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_user_idTousersInput>
+}
+
+export type usersUpsertWithoutNotifications_notifications_actor_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutNotifications_notifications_actor_idTousersInput, Prisma.usersUncheckedUpdateWithoutNotifications_notifications_actor_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_actor_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_actor_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutNotifications_notifications_actor_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutNotifications_notifications_actor_idTousersInput, Prisma.usersUncheckedUpdateWithoutNotifications_notifications_actor_idTousersInput>
+}
+
+export type usersUpdateWithoutNotifications_notifications_actor_idTousersInput = {
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutNotifications_notifications_actor_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_user_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_user_idTousersNestedInput
+}
+
+export type usersUpsertWithoutNotifications_notifications_user_idTousersInput = {
+  update: Prisma.XOR<Prisma.usersUpdateWithoutNotifications_notifications_user_idTousersInput, Prisma.usersUncheckedUpdateWithoutNotifications_notifications_user_idTousersInput>
+  create: Prisma.XOR<Prisma.usersCreateWithoutNotifications_notifications_user_idTousersInput, Prisma.usersUncheckedCreateWithoutNotifications_notifications_user_idTousersInput>
+  where?: Prisma.usersWhereInput
+}
+
+export type usersUpdateToOneWithWhereWithoutNotifications_notifications_user_idTousersInput = {
+  where?: Prisma.usersWhereInput
+  data: Prisma.XOR<Prisma.usersUpdateWithoutNotifications_notifications_user_idTousersInput, Prisma.usersUncheckedUpdateWithoutNotifications_notifications_user_idTousersInput>
+}
+
+export type usersUpdateWithoutNotifications_notifications_user_idTousersInput = {
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
+}
+
+export type usersUncheckedUpdateWithoutNotifications_notifications_user_idTousersInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  first_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  full_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  gender?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  facebook_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  google_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.IntFieldUpdateOperationsInput | number
+  role_id?: Prisma.IntFieldUpdateOperationsInput | number
+  racket_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  shoe_type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birth_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deleted_by?: Prisma.IntFieldUpdateOperationsInput | number
+  is_deleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  friend_requests_friend_requests_receiver_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_receiver_idTousersNestedInput
+  friend_requests_friend_requests_sender_idTousers?: Prisma.friend_requestsUncheckedUpdateManyWithoutUsers_friend_requests_sender_idTousersNestedInput
+  friends_friends_friend_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_friend_idTousersNestedInput
+  friends_friends_user_idTousers?: Prisma.friendsUncheckedUpdateManyWithoutUsers_friends_user_idTousersNestedInput
+  notifications_notifications_actor_idTousers?: Prisma.notificationsUncheckedUpdateManyWithoutUsers_notifications_actor_idTousersNestedInput
 }
 
 
@@ -1342,6 +1683,8 @@ export type UsersCountOutputType = {
   friend_requests_friend_requests_sender_idTousers: number
   friends_friends_friend_idTousers: number
   friends_friends_user_idTousers: number
+  notifications_notifications_actor_idTousers: number
+  notifications_notifications_user_idTousers: number
 }
 
 export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1349,6 +1692,8 @@ export type UsersCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   friend_requests_friend_requests_sender_idTousers?: boolean | UsersCountOutputTypeCountFriend_requests_friend_requests_sender_idTousersArgs
   friends_friends_friend_idTousers?: boolean | UsersCountOutputTypeCountFriends_friends_friend_idTousersArgs
   friends_friends_user_idTousers?: boolean | UsersCountOutputTypeCountFriends_friends_user_idTousersArgs
+  notifications_notifications_actor_idTousers?: boolean | UsersCountOutputTypeCountNotifications_notifications_actor_idTousersArgs
+  notifications_notifications_user_idTousers?: boolean | UsersCountOutputTypeCountNotifications_notifications_user_idTousersArgs
 }
 
 /**
@@ -1389,6 +1734,20 @@ export type UsersCountOutputTypeCountFriends_friends_user_idTousersArgs<ExtArgs 
   where?: Prisma.friendsWhereInput
 }
 
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountNotifications_notifications_actor_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.notificationsWhereInput
+}
+
+/**
+ * UsersCountOutputType without action
+ */
+export type UsersCountOutputTypeCountNotifications_notifications_user_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.notificationsWhereInput
+}
+
 
 export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1416,6 +1775,8 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   friend_requests_friend_requests_sender_idTousers?: boolean | Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs>
   friends_friends_friend_idTousers?: boolean | Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs>
   friends_friends_user_idTousers?: boolean | Prisma.users$friends_friends_user_idTousersArgs<ExtArgs>
+  notifications_notifications_actor_idTousers?: boolean | Prisma.users$notifications_notifications_actor_idTousersArgs<ExtArgs>
+  notifications_notifications_user_idTousers?: boolean | Prisma.users$notifications_notifications_user_idTousersArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["users"]>
 
@@ -1451,6 +1812,8 @@ export type usersInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   friend_requests_friend_requests_sender_idTousers?: boolean | Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs>
   friends_friends_friend_idTousers?: boolean | Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs>
   friends_friends_user_idTousers?: boolean | Prisma.users$friends_friends_user_idTousersArgs<ExtArgs>
+  notifications_notifications_actor_idTousers?: boolean | Prisma.users$notifications_notifications_actor_idTousersArgs<ExtArgs>
+  notifications_notifications_user_idTousers?: boolean | Prisma.users$notifications_notifications_user_idTousersArgs<ExtArgs>
   _count?: boolean | Prisma.UsersCountOutputTypeDefaultArgs<ExtArgs>
 }
 
@@ -1461,6 +1824,8 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     friend_requests_friend_requests_sender_idTousers: Prisma.$friend_requestsPayload<ExtArgs>[]
     friends_friends_friend_idTousers: Prisma.$friendsPayload<ExtArgs>[]
     friends_friends_user_idTousers: Prisma.$friendsPayload<ExtArgs>[]
+    notifications_notifications_actor_idTousers: Prisma.$notificationsPayload<ExtArgs>[]
+    notifications_notifications_user_idTousers: Prisma.$notificationsPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1828,6 +2193,8 @@ export interface Prisma__usersClient<T, Null = never, ExtArgs extends runtime.Ty
   friend_requests_friend_requests_sender_idTousers<T extends Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friend_requests_friend_requests_sender_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friend_requestsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   friends_friends_friend_idTousers<T extends Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friends_friends_friend_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friendsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   friends_friends_user_idTousers<T extends Prisma.users$friends_friends_user_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$friends_friends_user_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$friendsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications_notifications_actor_idTousers<T extends Prisma.users$notifications_notifications_actor_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$notifications_notifications_actor_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$notificationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  notifications_notifications_user_idTousers<T extends Prisma.users$notifications_notifications_user_idTousersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.users$notifications_notifications_user_idTousersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$notificationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2314,6 +2681,54 @@ export type users$friends_friends_user_idTousersArgs<ExtArgs extends runtime.Typ
   take?: number
   skip?: number
   distinct?: Prisma.FriendsScalarFieldEnum | Prisma.FriendsScalarFieldEnum[]
+}
+
+/**
+ * users.notifications_notifications_actor_idTousers
+ */
+export type users$notifications_notifications_actor_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the notifications
+   */
+  select?: Prisma.notificationsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the notifications
+   */
+  omit?: Prisma.notificationsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.notificationsInclude<ExtArgs> | null
+  where?: Prisma.notificationsWhereInput
+  orderBy?: Prisma.notificationsOrderByWithRelationInput | Prisma.notificationsOrderByWithRelationInput[]
+  cursor?: Prisma.notificationsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationsScalarFieldEnum | Prisma.NotificationsScalarFieldEnum[]
+}
+
+/**
+ * users.notifications_notifications_user_idTousers
+ */
+export type users$notifications_notifications_user_idTousersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the notifications
+   */
+  select?: Prisma.notificationsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the notifications
+   */
+  omit?: Prisma.notificationsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.notificationsInclude<ExtArgs> | null
+  where?: Prisma.notificationsWhereInput
+  orderBy?: Prisma.notificationsOrderByWithRelationInput | Prisma.notificationsOrderByWithRelationInput[]
+  cursor?: Prisma.notificationsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.NotificationsScalarFieldEnum | Prisma.NotificationsScalarFieldEnum[]
 }
 
 /**
